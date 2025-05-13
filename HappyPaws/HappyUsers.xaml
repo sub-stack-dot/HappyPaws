@@ -1,0 +1,46 @@
+﻿<Window x:Class="HappyPaws.HappyUsers"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:HappyPaws"
+        mc:Ignorable="d"
+        Title="HappyUsers" Height="450" Width="800">
+    <Grid>
+        <Grid.Background>
+            <ImageBrush ImageSource="C:\Users\subha\source\repos\HappyPaws\HappyPaws\Images\loginNew1.jpg" Stretch="UniformToFill"/>
+        </Grid.Background>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+
+        </Grid.RowDefinitions>
+
+        <!-- DataGrid to display products -->
+        <DataGrid x:Name="ProductsGrid" AutoGenerateColumns="False" SelectionChanged="ProductsGrid_SelectionChanged">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="150"/>
+                <DataGridTextColumn Header="Orders Completed" Binding="{Binding OrdersCompleted}" Width="150"/>
+                <!-- Changed from Price -->
+                <DataGridTextColumn Header="Contact" Binding="{Binding Contact}" Width="150"/>
+                <!-- Changed from Stock -->
+            </DataGrid.Columns>
+        </DataGrid>
+        <!-- Input fields and buttons -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
+            <StackPanel Orientation="Vertical" Margin="5">
+                <Label Content="Name:" Foreground="DarkGray" FontSize="20" FontWeight="Bold"/>
+                <TextBox x:Name="NameTextBox" Width="120" Margin="5"/>
+                <Label Content="Number of Orders:" Foreground="DarkGray" FontSize="20" FontWeight="Bold"/>
+                <TextBox x:Name="Orders" Width="120" Margin="5"/>
+                <Label Content="Contact:" Foreground="DarkGray" FontSize="20" FontWeight="Bold"/>
+                <TextBox x:Name="Contact_Tex_Box" Width="120" Margin="5"/>
+            </StackPanel>
+            <Button x:Name="AddButton" Content="Add" FontWeight="Bold" Width="80" Height="40" Margin="5" Click="AddButton_Click"/>
+            <Button x:Name="UpdateButton" Content="Update" FontWeight="Bold" Width="80" Height="40" Margin="5" Click="UpdateButton_Click"/>
+            <Button x:Name="DeleteButton" Content="Delete" FontWeight="Bold" Width="80" Height="40" Margin="5" Click="DeleteButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
